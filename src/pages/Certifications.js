@@ -127,30 +127,34 @@ const certifications = [
 function Certifications() {
   return (
     <div className="w-full min-h-[86vh] py-10">
-      <div className="flex justify-between items-center">
-        <div>
-          <h2 className="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">
-            My Certifications
-          </h2>
-          <h2 className="text-3xl font-bold dark:text-gray-100">
-            Training & Certifications
-          </h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-3 max-w-[400px] leading-6">
-            A collection of certificates from various training programs and
-            bootcamps i've completed to improve my skills and stay up to date
-            with technology.
-          </p>
-        </div>
-        <div className="w-48 h-48">
-          <img
-            className="w-full h-full object-contain"
-            src="/images/certificate-hero.png"
-            alt="hero.png"
-          />
+      <div className="flex flex-col md:flex-row py-10">
+        <div className="w-full md:w-[400px] mb-6 md:mb-0">
+          <div className="flex justify-between items-center">
+            <div>
+              <h2 className="text-sm text-gray-500 dark:text-gray-400 font-medium mb-1">
+                My Certifications
+              </h2>
+              <h2 className="text-3xl font-bold dark:text-gray-100">
+                Training & Certifications
+              </h2>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-3 max-w-[400px] leading-6">
+                A collection of certificates from various training programs and
+                bootcamps i've completed to improve my skills and stay up to date
+                with technology.
+              </p>
+            </div>
+            <div className="w-48 h-48">
+              <img
+                className="w-full h-full object-contain"
+                src="/images/certificate-hero.png"
+                alt="hero.png"
+              />
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-3 gap-3">
+      <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
         {certifications?.map((certif) => (
           <div
             key={certif?.id}
