@@ -21,10 +21,10 @@ function Experience() {
           developer.
         </p>
       </div>
-      <div className="mt-10 p-3 flex border border-gray-200 dark:border-slate-800 gap-x-10 rounded-lg">
+      <div className="mt-10 p-3 flex flex-col md:flex-row justify-between border border-gray-200 dark:border-slate-800 gap-x-10 rounded-lg">
         {/* left */}
-        <div className="basis-3/4 flex gap-x-5 p-5">
-          <div className="border border-gray-200 dark:border-gray-700 self-start rounded-lg bg-white dark:bg-gray-800">
+        <div className="w-full md:w-[350px] lg:w-[600px] mb-4 md:mb-0 flex">
+          <div className="border border-gray-200 dark:border-gray-700 self-start rounded-lg bg-white dark:bg-gray-800 mr-3">
             <img
               className="w-30"
               src="/images/blockdev-logo.webp"
@@ -111,7 +111,7 @@ function Experience() {
           </div>
         </div>
         {/* right */}
-        <div className="basis-1/2 bg-slate-100 dark:bg-slate-800 p-5 rounded-lg">
+        <div className="w-full md:w-[350px] mb-4 md:mb-0">
           <div className="flex items-center gap-x-3 dark:text-gray-100">
             <FontAwesomeIcon className="text-sm" icon={faGear} />
             <h4 className="text-base font-semibold ">Skills & Technologies</h4>
