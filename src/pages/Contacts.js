@@ -1,4 +1,4 @@
-import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
+import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 import {
   faArrowRight,
   faEnvelope,
@@ -131,6 +131,30 @@ function Contacts() {
                   </p>
                   <p className="text-xs text-gray-500 dark:text-gray-400">
                     linkedin.com/in/eki-alfani
+                  </p>
+                </div>
+              </a>
+            </li>
+
+            <li className="mb-5">
+              <a
+                className="flex items-center gap-x-4"
+                href="https://github.com/ekialfani"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="w-8 h-8 shrink-0 rounded-full bg-gray-200 dark:bg-gray-300 dark:bg-gray-300 border border-gray-400 dark:border-gray-500 flex justify-center items-center">
+                  <FontAwesomeIcon
+                    className="text-gray-800 dark:text-gray-700"
+                    icon={faGithub}
+                  />
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-600 dark:text-gray-300">
+                    Github
+                  </p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                    github.com/ekialfani
                   </p>
                 </div>
               </a>
