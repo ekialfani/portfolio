@@ -1,182 +1,208 @@
-// import profile from '../assets/images/profile.jpg';
-import { NavLink } from "react-router-dom";
 import { useEffect, useState } from "react";
-import DrawerButton from "./buttons/DrawerButton";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import Select, { components } from "react-select";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
+
+const navOptions = [
+  { value: "/about", label: "About", type: "navigation" },
+  { value: "/projects", label: "Projects", type: "navigation" },
+  { value: "/experience", label: "Experience", type: "navigation" },
+  {
+    value: "/certifications",
+    label: "Certifications",
+    type: "navigation",
+  },
+  { value: "/contacts", label: "Contact", type: "navigation" },
+];
+
+const MenuList = (props) => (
+  <components.MenuList {...props}>
+    <div className="flex flex-col">{props.children}</div>
+  </components.MenuList>
+);
+
+const MenuOption = (props) => (
+  <components.Option {...props}>
+    <div className="flex items-center gap-2.5 whitespace-nowrap">
+      {props.data.type === "theme" && (
+        <i
+          className={
+            props.data.darkMode
+              ? "bi bi-sun-fill text-yellow-500 text-xs"
+              : "bi bi-moon-stars-fill text-gray-500 text-xs"
+          }
+          aria-hidden="true"
+        />
+      )}
+      <span>{props.data.label}</span>
+    </div>
+  </components.Option>
+);
 
 function Navbar() {
-  const [isToggleOn, setIsToggleOn] = useState(false);
-  const [darkMode, setDarkMode] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
+  const [darkMode, setDarkMode] = useState(() =>
+    document.documentElement.classList.contains("dark"),
+  );
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const handleScroll = () => {
-    setScrollY(window.scrollY);
-  };
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
+    document.documentElement.classList.toggle("dark", darkMode);
+  }, [darkMode]);
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
 
-  let drawerButton;
-  let animation;
+  const mobileOptions = [
+    ...navOptions,
+    {
+      value: "__toggle_theme",
+      label: darkMode ? "Light Mode" : "Dark Mode",
+      type: "theme",
+      darkMode,
+    },
+  ];
 
-  if (isToggleOn) {
-    drawerButton = (
-      <DrawerButton
-        className="absolute z-50 text-white text-2xl md:hidden"
-        onClick={() => setIsToggleOn(false)}
-      >
-        <i class="bi bi-x"></i>
-      </DrawerButton>
-    );
-    animation = "animate-drawer-show";
-  } else {
-    drawerButton = (
-      <DrawerButton
-        className="absolute z-50 text-2xl text-[#4070F4] md:hidden"
-        onClick={() => setIsToggleOn(true)}
-      >
-        <i class="bi bi-list"></i>
-      </DrawerButton>
-    );
-    animation = "animate-drawer-hide";
-  }
+  const currentOption =
+    navOptions.find((option) => option.value === location.pathname) ?? null;
 
-  const htmlElement = document.getElementsByTagName("html")[0];
+  const mobileSelectClassNames = {
+    container: () => "relative w-[160px] font-sans",
+    control: () => "hidden",
+    valueContainer: () => "hidden",
+    indicatorsContainer: () => "hidden",
+    dropdownIndicator: () => "hidden",
+    indicatorSeparator: () => "hidden",
 
-  if (darkMode) {
-    htmlElement.classList.add("dark");
-  } else {
-    htmlElement.classList.remove("dark");
-  }
+    menu: () =>
+      [
+        "!relative !left-auto !right-auto !top-auto !mt-0 !translate-y-0 !w-[160px]",
+        "overflow-hidden rounded-lg",
+        "border border-gray-200 dark:border-gray-700",
+        "bg-gray-50 dark:bg-slate-900",
+        "shadow-lg",
+      ].join(" "),
+
+    menuList: () => "max-h-[280px] overflow-y-auto p-1.5",
+
+    option: (state) =>
+      [
+        "cursor-pointer rounded-md px-3 py-2.5 text-xs transition-colors",
+        state.isFocused ? "bg-gray-100 dark:bg-slate-800" : "",
+        state.isSelected
+          ? "font-medium text-black dark:text-white"
+          : "text-gray-700 dark:text-gray-300",
+      ].join(" "),
+
+    noOptionsMessage: () => "p-3 text-sm text-gray-500",
+  };
+
+  const handleMobileChange = (option) => {
+    if (!option) return;
+
+    if (option.type === "theme") {
+      setDarkMode((mode) => !mode);
+      setIsMenuOpen(false);
+      return;
+    }
+
+    navigate(option.value);
+    setIsMenuOpen(false);
+  };
+
+  const toggleDarkMode = () => {
+    setDarkMode((mode) => !mode);
+  };
 
   return (
-    <nav
-      className={`sticky top-0 right-0 z-40 bg-white dark:bg-slate-900 w-full px-[5%] sm:px-[10%] lg:w-[70%] lg:px-0 xl:max-w-[1200px] mx-auto py-6 md:py-8 flex items-start md:items-center md:flex-row justify-between ${
-        scrollY > 10
-          ? "border-b border-slate-200 dark:border-slate-700"
-          : "border-none"
-      }`}
-    >
-      <div>
-        {drawerButton}
-        <NavLink className="hidden md:flex items-center" to="/">
-          <h1 className="text-xl font-semibold text-black dark:text-white">
-            Eki
-          </h1>
-        </NavLink>
-      </div>
-      <ul
-        className={`absolute left-0 bg-[#4070F4] md:bg-white md:dark:bg-slate-900 w-full md:w-max md:static flex flex-col items-start gap-8 capitalize text-md font-medium md:flex-row ${animation} md:animate-none z-40`}
-      >
-        <li className="sm:w-[83%] sm:mx-auto md:w-max md:mx-0 mt-10 md:mt-0">
-          <NavLink exact to="/" onClick={() => setIsToggleOn(false)}>
-            {({ isActive }) =>
-              isActive ? (
-                <span className="md:text-[#4070F4] font-semibold">Home</span>
-              ) : (
-                <span className="text-white md:text-[#374151] md:dark:text-white hover:text-[#4070F4] font-semibold">
-                  Home
-                </span>
-              )
+    <nav className="sticky top-0 z-50 mx-auto flex h-[55px] max-w-[1130px] items-center justify-between bg-gray-50 dark:bg-slate-900 sm:border-b sm:border-gray-200 dark:sm:border-gray-800">
+      <NavLink className="flex h-full items-center" to="/about">
+        <h1 className="text-md font-semibold text-black dark:text-white">
+          Eki Alfani
+        </h1>
+      </NavLink>
+
+      {/* Desktop navigation */}
+      <ul className="hidden h-full items-center gap-x-6 md:flex">
+        {navOptions.map((option) => (
+          <li key={option.value} className="h-full">
+            <NavLink
+              to={option.value}
+              className={({ isActive }) =>
+                `inline-flex h-full items-center border-b-2 text-xs ${
+                  isActive
+                    ? "border-b-black font-medium text-black dark:border-b-white dark:text-white"
+                    : "border-b-transparent text-gray-500 dark:text-gray-400"
+                }`
+              }
+            >
+              {option.label}
+            </NavLink>
+          </li>
+        ))}
+
+        <li>
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            aria-label={
+              darkMode ? "Switch to light mode" : "Switch to dark mode"
             }
-          </NavLink>
+          >
+            {darkMode ? (
+              <i className="bi bi-sun-fill text-yellow-500 text-xs" />
+            ) : (
+              <i className="bi bi-moon-stars-fill text-gray-500 text-xs" />
+            )}
+          </button>
         </li>
-        <li className="sm:w-[83%] sm:mx-auto md:w-max md:mx-0">
-          <NavLink exact to="/about" onClick={() => setIsToggleOn(false)}>
-            {({ isActive }) =>
-              isActive ? (
-                <span className="md:text-[#4070F4] font-semibold">about</span>
-              ) : (
-                <span className="text-white md:text-[#374151] md:dark:text-white hover:text-[#4070F4] font-semibold">
-                  about
-                </span>
-              )
-            }
-          </NavLink>
-        </li>
-        <li className="sm:w-[83%] sm:mx-auto md:w-max md:mx-0">
-          <NavLink to="/skills" onClick={() => setIsToggleOn(false)}>
-            {({ isActive }) =>
-              isActive ? (
-                <span className="md:text-[#4070F4] font-semibold">skills</span>
-              ) : (
-                <span className="text-white md:text-[#374151] md:dark:text-white hover:text-[#4070F4] font-semibold">
-                  skills
-                </span>
-              )
-            }
-          </NavLink>
-        </li>
-        <li className="sm:w-[83%] sm:mx-auto md:w-max md:mx-0">
-          <NavLink to="/projects" onClick={() => setIsToggleOn(false)}>
-            {({ isActive }) =>
-              isActive ? (
-                <span className="md:text-[#4070F4] font-semibold">
-                  projects
-                </span>
-              ) : (
-                <span className="text-white md:text-[#374151] md:dark:text-white hover:text-[#4070F4] font-semibold">
-                  projects
-                </span>
-              )
-            }
-          </NavLink>
-        </li>
-        <li className="sm:w-[83%] sm:mx-auto md:w-max md:mx-0">
-          <NavLink to="/certifications" onClick={() => setIsToggleOn(false)}>
-            {({ isActive }) =>
-              isActive ? (
-                <span className="md:text-[#4070F4] font-semibold">
-                  certifications
-                </span>
-              ) : (
-                <span className="text-white md:text-[#374151] md:dark:text-white hover:text-[#4070F4] font-semibold">
-                  certifications
-                </span>
-              )
-            }
-          </NavLink>
-        </li>
-        <li className="sm:w-[83%] sm:mx-auto md:w-max md:mx-0">
-          <NavLink to="/contacts" onClick={() => setIsToggleOn(false)}>
-            {({ isActive }) =>
-              isActive ? (
-                <span className="md:text-[#4070F4] font-semibold">
-                  contacts
-                </span>
-              ) : (
-                <span className="text-white md:text-[#374151] md:dark:text-white hover:text-[#4070F4] font-semibold">
-                  contacts
-                </span>
-              )
-            }
-          </NavLink>
-        </li>
-        <button
-          className="hidden md:inline"
-          onClick={() => setDarkMode((mode) => !mode)}
-        >
-          {darkMode ? (
-            <i class="bi bi-sun-fill text-yellow-500"></i>
-          ) : (
-            <i class="bi bi-moon-stars-fill text-[#374151]"></i>
-          )}
-        </button>
       </ul>
-      <button
-        className="md:hidden"
-        onClick={() => setDarkMode((mode) => !mode)}
-      >
-        {darkMode ? (
-          <i class="bi bi-sun-fill text-yellow-500"></i>
-        ) : (
-          <i class="bi bi-moon-stars-fill text-[#374151]"></i>
+
+      {/* Mobile navigation */}
+      <div className="relative md:hidden">
+        <button
+          type="button"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-label={
+            isMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          aria-expanded={isMenuOpen}
+          className="relative z-[60] flex h-10 w-10 items-center justify-center text-gray-700 dark:text-gray-300"
+        >
+          <FontAwesomeIcon icon={isMenuOpen ? faXmark : faBars} />
+        </button>
+
+        {isMenuOpen && (
+          <div className="pointer-events-none absolute right-0 top-0 z-50">
+            <div className="pointer-events-auto">
+              <Select
+                unstyled
+                options={mobileOptions}
+                value={currentOption}
+                classNames={mobileSelectClassNames}
+                components={{
+                  Option: MenuOption,
+                  MenuList,
+                  IndicatorSeparator: () => null,
+                  DropdownIndicator: () => null,
+                }}
+                placeholder=""
+                isSearchable={false}
+                isClearable={false}
+                isMulti={false}
+                controlShouldRenderValue={false}
+                menuIsOpen
+                onChange={handleMobileChange}
+                aria-label="Mobile navigation"
+              />
+            </div>
+          </div>
         )}
-      </button>
+      </div>
     </nav>
   );
 }
